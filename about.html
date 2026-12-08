@@ -14,7 +14,7 @@
     <div class="logo">
         <a href="index.html" class="logo-link">
             <div class="logo-wrapper">
-                <img src="logo2.jpg" alt="logo" class="nav-logo-img">
+                <img src="images/logo2.jpg" alt="logo" class="nav-logo-img">
                 <span>Lama</span>
             </div>
         </a>
@@ -54,7 +54,7 @@
             <div class="about-visual-content">
                 <div class="visual-wrapper">
                     <div>
-                        <img src="lap2.png" width="650" height="390">
+                        <img src="images/lap2.png" width="650" height="390">
                     </div>
                     <br>
                     <div class="floating-badge">
@@ -96,24 +96,7 @@
 
     </div>
 </section>
-<script>
-const menuToggle = document.querySelector('.menu-toggle');
-const navMenu = document.querySelector('nav ul');
+    <script src="script.js"></script>
 
-menuToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('menu-open');
-
-    menuToggle.innerHTML = navMenu.classList.contains('menu-open')
-        ? '<i class="fa-solid fa-xmark"></i>'
-        : '<i class="fa-solid fa-bars"></i>';
-});
-
-navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('menu-open');
-        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    });
-});
-</script>
 </body>
 </html>

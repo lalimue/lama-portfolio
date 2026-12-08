@@ -1,12 +1,13 @@
 
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lama Portfolio</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="projects.css">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -19,7 +20,7 @@
     <div class="logo">
         <a href="index.html" class="logo-link">
             <div class="logo-wrapper">
-                <img src="logo2.jpg" alt="logo" class="nav-logo-img">
+                <img src="images/logo2.jpg" alt="logo" class="nav-logo-img">
                 <span>Lama</span>
             </div>
         </a>
@@ -50,7 +51,7 @@
 
             <h2 class="section-subtitle">PROJECTS</h2>
 
-            <a href="#" class="view-all">
+            <a href="#projects-grid" class="view-all">
                 View All Projects
                 <i class="fas fa-arrow-right"></i>
             </a>
@@ -58,146 +59,17 @@
         </div>
 
 
-        <div class="projects-grid">
-
-
-            <!-- ================= PROJECT 1 ================= -->
-
-            <div class="project-card">
-
-                <div class="project-image img-1">
-                </div>
-
-                <div class="project-info">
-
-                    <h3>Arcadia Gaming Store</h3>
-
-                    <p>
-                        Modern e-commerce website for gaming equipment with
-                        user authentication, product details, shopping cart,
-                        and account management.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>PHP</span>
-                        <span>MySQL</span>
-                        <span>JavaScript</span>
-                        <span>CSS</span>
-
-                    </div>
-
-                    <button class="project-arrow"
-                            onclick="window.location.href='project-arcadia.html'">
-
-                        <i class="fas fa-arrow-right"></i>
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- ================= PROJECT 2 ================= -->
-
-            <div class="project-card">
-
-                <div class="project-image img-2">
-                </div>
-
-                <div class="project-info">
-
-                    <h3>EduInsight — Student Analytics</h3>
-
-                    <p>
-                        Interactive student performance analytics dashboard
-                        for monitoring GPA, attendance, course scores, and
-                        identifying students who may need academic support.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>Python</span>
-                        <span>Streamlit</span>
-                        <span>Pandas</span>
-
-                    </div>
-
-                    <button class="project-arrow"
-                            onclick="window.location.href='project-eduinsight.html'">
-
-                        <i class="fas fa-arrow-right"></i>
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- ================= PROJECT 3 - CLINIC ================= -->
-
-            <div class="project-card">
-
-                <div class="project-image img-3">
-                </div>
-
-                <div class="project-info">
-
-                    <h3>Clinic Management System</h3>
-
-                    <p>
-                        Modern clinic management interface designed to
-                        organize appointments, patient records, doctor
-                        schedules, and daily clinic operations.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>Figma</span>
-                        <span>UI/UX</span>
-                        <span>Prototyping</span>
-
-                    </div>
-
-                    <button class="project-arrow"
-                            onclick="window.location.href='clinic.html'">
-
-                        <i class="fas fa-arrow-right"></i>
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
+        <!-- Cards are rendered by projects.js from projects-data.js -->
+        <div class="projects-grid" id="projects-grid">
+            <noscript>Please enable JavaScript to view the projects.</noscript>
         </div>
 
     </section>
 
-<script>
-const menuToggle = document.querySelector('.menu-toggle');
-const navMenu = document.querySelector('nav ul');
+    <script src="projects-data.js"></script>
+    <script src="projects.js"></script>
+    <script src="script.js"></script>
 
-menuToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('menu-open');
-
-    menuToggle.innerHTML = navMenu.classList.contains('menu-open')
-        ? '<i class="fa-solid fa-xmark"></i>'
-        : '<i class="fa-solid fa-bars"></i>';
-});
-
-navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('menu-open');
-        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    });
-});
-</script>
 </body>
 </html>
 

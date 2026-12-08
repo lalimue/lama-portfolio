@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,13 +7,13 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
-<body>
+<body data-page="home">
 
     <nav>
         <div class="logo">
             <a href="index.html" class="logo-link">
                 <div class="logo-wrapper">
-                    <img src="logo2.jpg" alt="logo" class="nav-logo-img">
+                    <img src="images/logo2.jpg" alt="logo" class="nav-logo-img">
                     <span>Lama</span>
                 </div>
             </a>
@@ -75,7 +75,7 @@
         </div>
 
         <div class="right-hero">
-            <img src="loly.png" alt="Lama Working" class="hero-avatar">
+            <img src="images/loly.png" alt="Lama Working" class="hero-avatar">
 
             <div class="floating-icons">
                 <div class="card card-code">
@@ -95,27 +95,6 @@
             </div>
         </div>
     </main>
-
-    <script>
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navMenu = document.querySelector('nav ul');
-
-        menuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('menu-open');
-
-            menuToggle.innerHTML = navMenu.classList.contains('menu-open')
-                ? '<i class="fa-solid fa-xmark"></i>'
-                : '<i class="fa-solid fa-bars"></i>';
-        });
-
-        navMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('menu-open');
-                menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-            });
-        });
-    </script>
-
     <script src="script.js"></script>
 
 </body>

@@ -1,0 +1,583 @@
+/* =========================================================
+   PROJECTS — listing page, project cards and the shared
+   project details template (project.html).
+   Colors, fonts and effects are the portfolio's existing ones.
+   ========================================================= */
+
+/* ---------- Section header ---------- */
+
+.projects-section {
+    padding: 80px 8%;
+    background-color: #0a0118;
+}
+
+.projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    background: linear-gradient(90deg, #7b43ff, #ff4db8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.view-all:hover {
+    filter: brightness(1.2);
+    transform: translateX(5px);
+}
+
+.view-all i {
+    -webkit-text-fill-color: initial;
+    color: #ff4db8;
+}
+
+/* ---------- Cards grid ---------- */
+
+/* 6-column grid: each card spans 2, so an incomplete last row stays centered */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 30px;
+    align-items: stretch;
+    --desc-lines: 4;
+}
+
+.projects-grid > .project-card { grid-column: span 2; }
+
+@media (min-width: 993px) {
+    /* last row with 1 card: center it; with 2 cards: center the pair */
+    .projects-grid > .project-card:last-child:nth-child(3n + 1) { grid-column: 3 / 5; }
+    .projects-grid > .project-card:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / 4; }
+    .projects-grid > .project-card:last-child:nth-child(3n + 2) { grid-column: 4 / 6; }
+}
+
+/* ---------- Project card (one component for every project) ---------- */
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+    position: relative;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+    transform: translateY(-10px);
+    border-color: #7b43ff;
+}
+
+.project-card:focus-visible,
+.project-link:focus-visible,
+.back-projects:focus-visible,
+.view-all:focus-visible {
+    outline: 2px solid #7b43ff;
+    outline-offset: 4px;
+}
+
+/* Image area: identical ratio on every card */
+.project-image {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #120821;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Whole image shown uncropped (e.g. wide multi-screen mockups) */
+.is-contain { position: relative; }
+
+.is-contain img.img-backdrop {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    filter: blur(32px) brightness(0.85);
+    transform: scale(1.15);
+}
+
+.is-contain img.img-contain {
+    position: relative;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Used when a project has no image yet */
+.image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    color: rgba(185, 167, 255, 0.45);
+    background: radial-gradient(circle at 50% 40%, rgba(123, 67, 255, 0.12), #120821 70%);
+}
+
+.image-placeholder i { font-size: 34px; }
+.image-placeholder span { font-size: 12px; letter-spacing: 1px; }
+
+.project-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+}
+
+.project-meta {
+    margin: 0 0 10px;
+    color: #914cff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.project-info h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    line-height: 1.3;
+    color: #fff;
+    overflow-wrap: anywhere;
+    min-height: 2.6em;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+/* Description: fixed number of lines (see --desc-lines), clean ellipsis if longer */
+.project-summary {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #b0a0c8;
+    min-height: calc(var(--desc-lines) * 1.5em);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--desc-lines);
+    line-clamp: var(--desc-lines);
+    overflow: hidden;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-bottom: 22px;
+}
+
+.project-tags span {
+    background: rgba(123, 67, 255, 0.1);
+    color: #b0a0c8;
+    padding: 5px 15px;
+    border-radius: 12px;
+    font-size: 12px;
+    border: 1px solid rgba(123, 67, 255, 0.2);
+}
+
+.project-tags .tag-status {
+    color: #c8b8ff;
+    background: rgba(123, 67, 255, 0.22);
+    border-color: rgba(123, 67, 255, 0.45);
+}
+
+/* Footer: pinned to the bottom of every card */
+.project-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
+.project-cta {
+    font-size: 13px;
+    font-weight: 600;
+    color: #b9a7ff;
+    transition: color 0.3s;
+}
+
+.project-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    transition: 0.3s;
+}
+
+.project-card:hover .project-arrow,
+.project-card:focus-visible .project-arrow {
+    background: #7b43ff;
+    border-color: #7b43ff;
+    box-shadow: 0 0 15px #7b43ff;
+}
+
+.project-card:hover .project-cta,
+.project-card:focus-visible .project-cta {
+    color: #ff4fc3;
+}
+
+/* =========================================================
+   PROJECT DETAILS TEMPLATE
+   ========================================================= */
+
+.project-details {
+    width: 78%;
+    max-width: 1100px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 70px 0 90px;
+    color: #fff;
+}
+
+.back-projects {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #b9a7ff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 45px;
+    padding: 6px 0;
+    transition: 0.3s ease;
+}
+
+.back-projects:hover {
+    color: #ff4fc3;
+    transform: translateX(-4px);
+}
+
+.project-heading {
+    max-width: 850px;
+    margin-bottom: 40px;
+}
+
+.project-category {
+    display: block;
+    color: #914cff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.project-heading h1 {
+    margin: 0 0 18px;
+    font-size: 48px;
+    line-height: 1.1;
+    overflow-wrap: break-word;
+    background: linear-gradient(90deg, #8d4cff, #ff4fc3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.project-heading p {
+    margin: 0;
+    max-width: 760px;
+    color: #b9acd2;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+/* Type / status / etc. */
+.project-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    margin: 26px 0 0;
+    padding: 0;
+}
+
+.project-facts div { min-width: 0; }
+
+.project-facts dt {
+    color: #914cff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.project-facts dd {
+    margin: 0;
+    color: #d8ccef;
+    font-size: 13px;
+}
+
+.project-main-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(145, 76, 255, 0.35);
+    background: #120821;
+    box-shadow: 0 0 35px rgba(145, 76, 255, 0.08);
+    margin: 0 0 55px;
+}
+
+.project-main-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.6s ease;
+}
+
+.project-main-image:hover img:not(.img-backdrop) { transform: scale(1.02); }
+
+.project-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 55px;
+    margin-bottom: 70px;
+}
+
+.project-content.is-single { grid-template-columns: 1fr; }
+
+.project-content > div { min-width: 0; }
+
+.project-content h2 {
+    color: #fff;
+    font-size: 21px;
+    margin: 0 0 15px;
+}
+
+.project-description p {
+    color: #b9acd2;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 0 14px;
+}
+
+.project-description p:last-child { margin-bottom: 0; }
+
+/* Optional sections: goals, features, role, challenges */
+.project-extra {
+    margin-bottom: 70px;
+}
+
+.project-extra h2 {
+    color: #fff;
+    font-size: 21px;
+    margin: 0 0 15px;
+}
+
+.project-extra ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #b9acd2;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.project-extra p {
+    margin: 0 0 14px;
+    color: #b9acd2;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tech-tags span {
+    padding: 7px 13px;
+    border-radius: 20px;
+    color: #c8b8ff;
+    background: rgba(141, 76, 255, 0.08);
+    border: 1px solid rgba(141, 76, 255, 0.3);
+    font-size: 12px;
+}
+
+/* Gallery */
+
+.project-gallery { margin-top: 50px; }
+
+.gallery-heading { margin-bottom: 25px; }
+
+.gallery-heading span {
+    color: #914cff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.gallery-heading h2 {
+    color: #fff;
+    font-size: 28px;
+    margin: 8px 0 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: 190px 190px;
+    gap: 15px;
+}
+
+.gallery-item {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #120821;
+    border: 1px solid rgba(145, 76, 255, 0.25);
+}
+
+.gallery-item.large { grid-row: 1 / 3; }
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img:not(.img-backdrop) { transform: scale(1.03); }
+
+/* One screenshot only: full width, same 16:9 frame as the main image */
+.gallery-grid.is-single {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+}
+
+.gallery-grid.is-single .gallery-item.large { grid-row: auto; aspect-ratio: 16 / 9; }
+
+/* Links */
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 50px;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 11px 19px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+.live-link {
+    color: #fff;
+    background: linear-gradient(90deg, #8d4cff, #ff4fc3);
+    box-shadow: 0 8px 25px rgba(141, 76, 255, 0.2);
+}
+
+.github-link {
+    color: #d8ccef;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.project-link:hover { transform: translateY(-3px); }
+
+.project-not-found { padding: 40px 0; }
+.project-not-found h1 { font-size: 32px; margin: 0 0 14px; }
+.project-not-found p { color: #b9acd2; font-size: 14px; margin: 0 0 30px; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* Tablet: two cards per row */
+@media (max-width: 992px) {
+    .projects-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); --desc-lines: 5; }
+    .projects-grid > .project-card:last-child:nth-child(odd) { grid-column: 2 / 4; }
+}
+
+@media (max-width: 800px) {
+    .projects-section { padding: 60px 6%; }
+    .projects-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .projects-grid { gap: 20px; }
+
+    .project-details { width: 88%; padding: 55px 0 70px; }
+    .project-heading h1 { font-size: 36px; }
+    .project-heading p { font-size: 13px; }
+
+    .project-content { grid-template-columns: 1fr; gap: 40px; }
+
+    .gallery-grid,
+    .gallery-grid.is-single { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .gallery-item,
+    .gallery-item.large { grid-row: auto; height: auto; aspect-ratio: 16 / 9; }
+
+    .project-links { flex-direction: column; }
+    .project-link { width: 100%; min-height: 46px; font-size: 13px; }
+    .back-projects { min-height: 44px; }
+}
+
+/* Phones: one card per row */
+@media (max-width: 640px) {
+    .projects-grid { grid-template-columns: 1fr; --desc-lines: 6; }
+    .projects-grid > .project-card,
+    .projects-grid > .project-card:last-child:nth-child(odd) { grid-column: auto; }
+    /* single column: cards are stacked, so no row alignment is needed */
+    .project-info h3 { min-height: 0; }
+    .project-summary { min-height: 0; }
+}
+
+@media (max-width: 480px) {
+    .projects-section { padding: 50px 5%; }
+    .project-details { width: 92%; padding: 45px 0 60px; }
+    .project-heading h1 { font-size: 31px; }
+    .project-info { padding: 22px; }
+    .project-facts { gap: 14px 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card:hover,
+    .project-card:focus-visible,
+    .project-main-image img,
+    .gallery-item img { transition: none; transform: none; }
+}

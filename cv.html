@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +13,7 @@
     <div class="logo">
         <a href="index.html" class="logo-link">
             <div class="logo-wrapper">
-                <img src="logo2.jpg" alt="logo" class="nav-logo-img">
+                <img src="images/logo2.jpg" alt="logo" class="nav-logo-img">
                 <span>Lama</span>
             </div>
         </a>
@@ -55,7 +55,7 @@
     <div class="social-content-grid">
         <div class="profile-mini-card">
           <div class="avatar-container">
-            <img src="Lav.jpg" alt="lama logo" class="profile-avatar-img">
+            <img src="images/Lav.jpg" alt="lama logo" class="profile-avatar-img">
           </div>
           <br><br><br>
             <div class="profile-text">
@@ -90,7 +90,7 @@
                 <i class="fab fa-github"></i>
                 <div class="link-details">
                     <h4>GitHub</h4>
-                    <a href="https://github.com/lalimue"style="text-decoration: none;">
+                    <a href="https://github.com/lalimue" style="text-decoration: none;">
                     <span>github.com/lama-dev</span>
                     </a>
                 </div>
@@ -107,30 +107,14 @@
             </div>
         </div>
             <div class="brand-card">
-                <img src="card.jpg" alt="card identity" class ="brand-image-bg">
+                <img src="images/card.jpg" alt="card identity" class ="brand-image-bg">
                 
                 </div>
         
     </div>
+    </div>
 </section>
-<script>
-const menuToggle = document.querySelector('.menu-toggle');
-const navMenu = document.querySelector('nav ul');
+    <script src="script.js"></script>
 
-menuToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('menu-open');
-
-    menuToggle.innerHTML = navMenu.classList.contains('menu-open')
-        ? '<i class="fa-solid fa-xmark"></i>'
-        : '<i class="fa-solid fa-bars"></i>';
-});
-
-navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('menu-open');
-        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    });
-});
-</script>
 </body>
 </html>

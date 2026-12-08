@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project | Lama Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="projects.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+        <a href="index.html" class="logo-link">
+
+            <div class="logo-wrapper">
+                <img src="images/logo2.jpg" alt="logo" class="nav-logo-img">
+                <span>Lama</span>
+            </div>
+
+        </a>
+    </div>
+
+    <button class="menu-toggle" type="button">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="startup.html">Startup Vision</a></li>
+        <li><a href="cv.html">CV</a></li>
+    </ul>
+
+    <a href="cv.html">
+        <button class="connect-btn">Let's Connect ✦</button>
+    </a>
+
+</nav>
+
+
+<!-- ================= PROJECT (rendered by projects.js from projects-data.js) ================= -->
+
+<main class="project-details" id="project-details">
+    <noscript>Please enable JavaScript to view this project.</noscript>
+</main>
+
+<script src="projects-data.js"></script>
+<script src="projects.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
