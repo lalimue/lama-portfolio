@@ -96,6 +96,9 @@ const PROJECTS = [
         galleryTitle: "App Screens",
         gallery: [
             { src: "images/memora.png", alt: "Memora app promotional mockup showing the splash, onboarding, memories and category screens" }
+        ],
+        links: [
+            { label: "View Figma Design ↗", url: "https://www.figma.com/file/r9vCLwvJirDg1PZWNHkofD?node-id=0:1&locale=en&type=design", icon: "fab fa-figma", type: "live" }
         ]
     },
     {
@@ -139,6 +142,9 @@ const PROJECTS = [
         galleryTitle: "Redesign Screens",
         gallery: [
             { src: "images/stc-redesign.jpeg", alt: "mySTC app redesign: nine mobile screens including home, login, Qitaf rewards and store" }
+        ],
+        links: [
+            { label: "View Figma Design ↗", url: "https://www.figma.com/file/J538ci8UPAJPNBSFb9nY5L?node-id=0:1&locale=en&type=design", icon: "fab fa-figma", type: "live" }
         ]
     }
 ];
